@@ -12,72 +12,112 @@ permissions:
 jobs:
   check-and-log:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 1
 
-      - name: Probe site like a browser and record changes
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Playwright and Chromium
         run: |
-          set -euo pipefail
-          mkdir -p logs state
+          npm init -y > /dev/null 2>&1
+          npm install --no-save playwright
+          npx playwright install chromium --with-deps
 
-          TS=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-          BODY_FILE="/tmp/bhutesha_body.html"
-          HDR_FILE="/tmp/bhutesha_headers.txt"
+      - name: Visit site with headless Chromium and record changes
+        run: |
+          node -e '
+            const fs = require("fs");
+            const crypto = require("crypto");
+            const { chromium } = require("playwright");
 
-          HTTP_CODE=$(curl -sS -L --max-time 25 \
-            -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" \
-            -H "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" \
-            -H "Accept-Language: en-US,en;q=0.9,hi;q=0.8" \
-            -D "$HDR_FILE" \
-            -o "$BODY_FILE" \
-            -w "%{http_code}" \
-            "https://bhuteshalabs.free.nf/" || echo "000")
+            (async () => {
+              fs.mkdirSync("logs", { recursive: true });
+              fs.mkdirSync("state", { recursive: true });
 
-          BODY_SHA=$(sha256sum "$BODY_FILE" | awk '{print $1}')
+              const ts = new Date().toISOString();
+              const url = "https://bhuteshalabs.free.nf/";
+              let status = 0;
+              let title = "";
+              let html = "";
+              let finalUrl = url;
+              let challenge = false;
 
-          CHALLENGE="false"
-          if grep -qE "aes\.js|__test|slowAES" "$BODY_FILE"; then
-            CHALLENGE="true"
-          fi
+              const browser = await chromium.launch({ headless: true });
+              try {
+                const context = await browser.newContext({
+                  userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                  viewport: { width: 1366, height: 768 },
+                  locale: "en-US"
+                });
+                const page = await context.newPage();
 
-          TITLE=$(grep -ioE "<title[^>]*>[^<]+</title>" "$BODY_FILE" | head -n1 | sed -E 's/<[^>]+>//g' | xargs || true)
+                const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
+                status = response ? response.status() : 0;
 
-          PREV_SHA=""
-          if [ -f state/last_sha.txt ]; then
-            PREV_SHA=$(cat state/last_sha.txt)
-          fi
+                // Wait for any JS security challenge or assets to finish loading
+                await page.waitForTimeout(8000);
+                try {
+                  await page.waitForLoadState("networkidle", { timeout: 15000 });
+                } catch (_) {}
 
-          CHANGED="false"
-          if [ "$BODY_SHA" != "$PREV_SHA" ]; then
-            CHANGED="true"
-            echo "$BODY_SHA" > state/last_sha.txt
-            cp "$BODY_FILE" state/last_snapshot.html
-          fi
+                finalUrl = page.url();
+                title = (await page.title()).trim();
+                html = await page.content();
 
-          echo "$TS | http=$HTTP_CODE | changed=$CHANGED | challenge=$CHALLENGE | sha=$BODY_SHA | title=\"$TITLE\"" >> logs/activity.log
+                if (/aes\.js|slowAES|__test/i.test(html)) {
+                  challenge = true;
+                }
+              } finally {
+                await browser.close();
+              }
 
-          {
-            echo "## Run: $TS"
-            echo "- HTTP Status: $HTTP_CODE"
-            echo "- Changed vs Previous: $CHANGED"
-            echo "- Host JS Challenge: $CHALLENGE"
-            echo "- SHA-256: \`$BODY_SHA\`"
-            echo "- Title: ${TITLE:-none}"
-            echo ""
-          } >> logs/summary.md
+              const sha = crypto.createHash("sha256").update(html).digest("hex");
+              const prevShaPath = "state/last_sha.txt";
+              const prevSha = fs.existsSync(prevShaPath) ? fs.readFileSync(prevShaPath, "utf8").trim() : "";
+
+              let changed = false;
+              if (sha !== prevSha) {
+                changed = true;
+                fs.writeFileSync(prevShaPath, sha + "\n");
+                fs.writeFileSync("state/last_snapshot.html", html);
+              }
+
+              const logLine = `${ts} | http=${status} | changed=${changed} | challenge=${challenge} | sha=${sha} | url=${finalUrl} | title="${title}"\n`;
+              fs.appendFileSync("logs/activity.log", logLine);
+
+              const summary = [
+                `## Run: ${ts}`,
+                `- HTTP Status: ${status}`,
+                `- Final URL: ${finalUrl}`,
+                `- Changed vs Previous: ${changed}`,
+                `- Host JS Challenge: ${challenge}`,
+                `- SHA-256: \`${sha}\``,
+                `- Title: ${title || "none"}`,
+                ""
+              ].join("\n") + "\n";
+              fs.appendFileSync("logs/summary.md", summary);
+
+              console.log(logLine.trim());
+            })().catch((err) => {
+              console.error(err);
+              process.exit(1);
+            });
+          '
 
       - name: Commit logs back to GitHub
         run: |
-          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add logs/ state/
           if ! git diff --staged --quiet; then
-            git commit -m "chore(monitor): 24h check for bhuteshalabs.free.nf"
+            git commit -m "chore(monitor): 24h Playwright check for bhuteshalabs.free.nf"
             git push
           fi

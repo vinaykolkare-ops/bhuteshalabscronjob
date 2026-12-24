@@ -1,1 +1,947 @@
-<html><body><script type="text/javascript" src="/aes.js" ></script><script>function toNumbers(d){var e=[];d.replace(/(..)/g,function(d){e.push(parseInt(d,16))});return e}function toHex(){for(var d=[],d=1==arguments.length&&arguments[0].constructor==Array?arguments[0]:arguments,e="",f=0;f<d.length;f++)e+=(16>d[f]?"0":"")+d[f].toString(16);return e.toLowerCase()}var a=toNumbers("f655ba9d09a112d4968c63579db590b4"),b=toNumbers("98344c2eee86c3994890592585b49f80"),c=toNumbers("085c4ed17baa1a60de28d20aacdbc5d5");document.cookie="__test="+toHex(slowAES.decrypt(c,2,a,b))+"; max-age=21600; expires=Thu, 31-Dec-37 23:55:55 GMT; path=/"; location.href="https://bhuteshalabs.free.nf/?i=1";</script><noscript>This site requires Javascript to work, please enable Javascript in your browser or use a browser with Javascript support</noscript></body></html>
+<!DOCTYPE html><html lang="en-US" class="js"><head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#6A161D">
+	<title>Bhutesha Labs – My WordPress Blog</title>
+<meta name="robots" content="max-image-preview:large">
+<script>(function(d){var h=d.documentElement;h.classList.remove('no-js');h.classList.add('js');try{if(1&&!sessionStorage.getItem('bhIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('bh-intro-on');sessionStorage.setItem('bhIntro','1');setTimeout(function(){h.classList.remove('bh-intro-on')},1300)}}catch(e){}})(document);</script>
+<link rel="alternate" type="application/rss+xml" title="Bhutesha Labs » Feed" href="https://bhuteshalabs.free.nf/feed/">
+<link rel="alternate" type="application/rss+xml" title="Bhutesha Labs » Comments Feed" href="https://bhuteshalabs.free.nf/comments/feed/">
+<link rel="preload" href="https://bhuteshalabs.free.nf/wp-content/themes/bhutesha-labs/assets/fonts/bodoni-moda-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="https://bhuteshalabs.free.nf/wp-content/themes/bhutesha-labs/assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" as="image" href="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Woman_posing_for_fashion.png" imagesrcset="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Woman_posing_for_fashion.png 1024w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Woman_posing_for_fashion-300x300.png 300w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Woman_posing_for_fashion-150x150.png 150w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Woman_posing_for_fashion-768x768.png 768w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Woman_posing_for_fashion-900x900.png 900w" imagesizes="(max-width: 900px) 100vw, 50vw" fetchpriority="high">
+<link rel="icon" href="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/favicon.png">
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--maroon: #6A161D;--wp--preset--color--gold: #C49A4A;--wp--preset--color--ink: #160B0D;--wp--preset--color--ivory: #FAF6F0;--wp--preset--color--paper: #F1E9DE;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-maroon-color{color: var(--wp--preset--color--maroon) !important;}.has-gold-color{color: var(--wp--preset--color--gold) !important;}.has-ink-color{color: var(--wp--preset--color--ink) !important;}.has-ivory-color{color: var(--wp--preset--color--ivory) !important;}.has-paper-color{color: var(--wp--preset--color--paper) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-maroon-background-color{background-color: var(--wp--preset--color--maroon) !important;}.has-gold-background-color{background-color: var(--wp--preset--color--gold) !important;}.has-ink-background-color{background-color: var(--wp--preset--color--ink) !important;}.has-ivory-background-color{background-color: var(--wp--preset--color--ivory) !important;}.has-paper-background-color{background-color: var(--wp--preset--color--paper) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-maroon-border-color{border-color: var(--wp--preset--color--maroon) !important;}.has-gold-border-color{border-color: var(--wp--preset--color--gold) !important;}.has-ink-border-color{border-color: var(--wp--preset--color--ink) !important;}.has-ivory-border-color{border-color: var(--wp--preset--color--ivory) !important;}.has-paper-border-color{border-color: var(--wp--preset--color--paper) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel="stylesheet" id="bh-protect-css" href="https://bhuteshalabs.free.nf/wp-content/plugins/bhutesha-core/assets/protect.css?ver=1.3.0" media="all">
+<style id="bh-protect-inline-css">
+@media print{img,picture,video,svg image,.bh-media,[style*="background-image"]{visibility:hidden!important}body::before{content:"Images are protected. © Bhutesha Labs";display:block;padding:20px;font:16px Georgia,serif}}
+/*# sourceURL=bh-protect-inline-css */
+</style>
+<link rel="stylesheet" id="bh-style-css" href="https://bhuteshalabs.free.nf/wp-content/themes/bhutesha-labs/style.css?ver=1.9.0" media="all">
+<link rel="https://api.w.org/" href="https://bhuteshalabs.free.nf/wp-json/"><link rel="alternate" title="JSON" type="application/json" href="https://bhuteshalabs.free.nf/wp-json/wp/v2/pages/34"><link rel="canonical" href="https://bhuteshalabs.free.nf/">
+<style id="wp-block-heading-inline-css">
+h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-background,h3:where(.wp-block-heading).has-background,h4:where(.wp-block-heading).has-background,h5:where(.wp-block-heading).has-background,h6:where(.wp-block-heading).has-background{padding:var(--wp--style--block-background-padding,1.25em 2.375em)}h1.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h1.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h2.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h2.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h3.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h3.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h4.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h4.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h5.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h5.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h6.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]){rotate:180deg}
+/*# sourceURL=https://bhuteshalabs.free.nf/wp-includes/blocks/heading/style.min.css */
+</style>
+<style id="wp-block-paragraph-inline-css">
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:left;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em .1em 0 0;text-transform:uppercase}body.rtl .has-drop-cap:not(:focus):first-letter{float:none;margin-left:.1em}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:var(--wp--style--block-background-padding,1.25em 2.375em)}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=https://bhuteshalabs.free.nf/wp-includes/blocks/paragraph/style.min.css */
+</style>
+<style id="wp-block-group-inline-css">
+.wp-block-group{box-sizing:border-box}:where(.wp-block-group.wp-block-group-is-layout-constrained){position:relative}
+/*# sourceURL=https://bhuteshalabs.free.nf/wp-includes/blocks/group/style.min.css */
+</style>
+
+</head>
+<body class="home wp-singular page-template-default page page-id-34 wp-embed-responsive wp-theme-bhutesha-labs bh-protected bh-fx-cursor bh-grease-off">
+<span id="top" aria-hidden="true"></span>
+<a class="skip-link screen-reader-text" href="#main">Skip to content</a>
+
+<div class="bh-intro" aria-hidden="true">
+	<svg viewBox="-100 -100 200 200">
+		<path fill="#6A161D" fill-rule="evenodd" d="M-100,-100H100V100H-100Z M0,-14 L12.12,-7 L12.12,7 L0,14 L-12.12,7 L-12.12,-7Z"></path>
+		<g stroke="#C49A4A" stroke-width=".35" fill="none">
+			<path d="M0,-14 L48,-14"></path><path d="M12.12,-7 L36.12,34.57"></path><path d="M12.12,7 L-11.88,48.57"></path>
+			<path d="M0,14 L-48,14"></path><path d="M-12.12,7 L-36.12,-34.57"></path><path d="M-12.12,-7 L11.88,-48.57"></path>
+			<circle r="17"></circle>
+		</g>
+	</svg>
+</div>
+
+<header class="bh-header">
+	<div class="bh-wrap bh-header__inner">
+		<a class="bh-brand" href="https://bhuteshalabs.free.nf/" rel="home" aria-label="Bhutesha Labs"><img class="bh-brand__mark" src="https://bhuteshalabs.free.nf/wp-content/themes/bhutesha-labs/assets/img/logo-mark.webp" width="44" height="44" alt="" loading="eager"><span class="bh-brand__text"><span class="bh-brand__name">BHUTESHA</span><span class="bh-brand__sub">LABS</span></span></a>
+		<nav class="bh-nav" id="bh-nav" aria-label="Main menu">
+			<ul><li><a href="https://bhuteshalabs.free.nf/portfolio/">Portfolio</a></li><li><a href="https://bhuteshalabs.free.nf/services/">Services</a></li><li><a href="https://bhuteshalabs.free.nf/how-i-create/">How I Create</a></li><li><a href="https://bhuteshalabs.free.nf/journal/">Journal</a></li><li><a href="https://bhuteshalabs.free.nf/about/">About</a></li><li><a href="https://bhuteshalabs.free.nf/contact/">Contact</a></li></ul>			<div class="bh-nav__extra bh-mono">Concept Artist &amp; Creative Director</div>
+		</nav>
+
+		<div class="bh-header__cta">
+			<a class="bh-btn bh-btn-primary" href="https://bhuteshalabs.free.nf/contact/">Enquire</a>
+		</div>
+
+		<button class="bh-burger" type="button" aria-controls="bh-nav" aria-expanded="false" aria-label="Open menu">
+			<span></span><span></span><span></span>
+		</button>
+	</div>
+</header>
+
+<main id="main" class="bh-main">
+
+<section class="bh-hero">
+	
+	<div class="bh-wrap bh-hero__grid" data-bh-hero="" data-speed="6" aria-roledescription="carousel">
+		<div class="bh-hero__copy">
+			<div class="bh-hero__slides">
+									<div class="bh-hero__slide" data-slide="0" aria-hidden="true">
+						<p class="bh-kicker" style="">AI-assisted fashion &amp; product campaigns</p>
+													<h1 class="bh-hero__title" style="">Your next campaign,<br>
+<em>without</em> the photoshoot.</h1>
+												<p class="bh-hero__text" style="">Sarees, fashion, jewellery and beauty, shown on a consistent muse in any world you imagine. Every image here is a sample of what your brand could have, in days instead of weeks.</p>
+					</div>
+									<div class="bh-hero__slide is-active" data-slide="1" style="opacity: 1; visibility: inherit;">
+						<p class="bh-kicker" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1; visibility: inherit;">Jewellery &amp; accessories</p>
+													<p class="bh-hero__title" role="heading" aria-level="2" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1; visibility: inherit;">Every piece, <em>worn</em><br>
+the way it should shine.</p>
+												<p class="bh-hero__text" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1; visibility: inherit;">Necklaces, bangles, earrings and bags shown on a real-feeling muse, in light that makes gold and stones glow. Catalogue, festive and launch visuals without a studio day.</p>
+					</div>
+									<div class="bh-hero__slide" data-slide="2" aria-hidden="true">
+						<p class="bh-kicker">Beauty, skincare &amp; fragrance</p>
+													<p class="bh-hero__title" role="heading" aria-level="2">Beauty campaigns,<br>
+<em>ready</em> before launch day.</p>
+												<p class="bh-hero__text">Shade looks, glow close-ups and mood visuals for every product in your range, consistent across your website, marketplaces and ads.</p>
+					</div>
+							</div>
+			<div class="bh-hero__actions">
+				<a class="bh-btn bh-btn-primary" href="https://bhuteshalabs.free.nf/portfolio/">See sample campaigns <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></a>
+				<a class="bh-btn" href="https://bhuteshalabs.free.nf/contact/">Request a quote</a>
+			</div>
+		</div>
+
+		<div class="bh-hero__frame">
+			<span class="bh-hero__reg bh-hero__reg--tl" aria-hidden="true"></span>
+			<div class="bh-hero__media bh-vf">
+									<div class="bh-hero__pic" data-slide="0" aria-hidden="true" style="">
+						<figure class="bh-media bh-frame-square"><img width="1024" height="1024" src="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Woman_posing_for_fashion.png" class="attachment-bh-xl size-bh-xl" alt="Your next campaign,
+without the photoshoot." sizes="(max-width: 900px) 100vw, 50vw" loading="eager" decoding="sync" fetchpriority="high" srcset="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Woman_posing_for_fashion.png 1024w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Woman_posing_for_fashion-300x300.png 300w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Woman_posing_for_fashion-150x150.png 150w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Woman_posing_for_fashion-768x768.png 768w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Woman_posing_for_fashion-900x900.png 900w" draggable="false" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);"></figure>					</div>
+									<div class="bh-hero__pic is-active" data-slide="1" style="opacity: 1; visibility: inherit;">
+						<figure class="bh-media bh-frame-square"><img width="1024" height="1024" src="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Woman_modeling_sarees_in_photoshoot_60ad20fc.jpg" class="attachment-bh-xl size-bh-xl" alt="Every piece, worn
+the way it should shine." sizes="auto, (max-width: 900px) 100vw, 50vw" loading="lazy" decoding="async" srcset="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Woman_modeling_sarees_in_photoshoot_60ad20fc.jpg 1024w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Woman_modeling_sarees_in_photoshoot_60ad20fc-300x300.jpg 300w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Woman_modeling_sarees_in_photoshoot_60ad20fc-150x150.jpg 150w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Woman_modeling_sarees_in_photoshoot_60ad20fc-768x768.jpg 768w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Woman_modeling_sarees_in_photoshoot_60ad20fc-900x900.jpg 900w" draggable="false" style="translate: none; rotate: none; scale: none; transform: translate3d(0px, 0px, 0px) scale(1.033, 1.033);"></figure>					</div>
+									<div class="bh-hero__pic" data-slide="2" aria-hidden="true">
+						<figure class="bh-media bh-frame-square"><img width="1024" height="1024" src="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Cotton_saree_portrait_transforma…_ab12dd02.jpg" class="attachment-bh-xl size-bh-xl" alt="Beauty campaigns,
+ready before launch day." sizes="auto, (max-width: 900px) 100vw, 50vw" loading="lazy" decoding="async" srcset="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Cotton_saree_portrait_transforma…_ab12dd02.jpg 1024w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Cotton_saree_portrait_transforma…_ab12dd02-300x300.jpg 300w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Cotton_saree_portrait_transforma…_ab12dd02-150x150.jpg 150w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Cotton_saree_portrait_transforma…_ab12dd02-768x768.jpg 768w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Cotton_saree_portrait_transforma…_ab12dd02-900x900.jpg 900w" draggable="false"></figure>					</div>
+							</div>
+			<div class="bh-hero__meta bh-hud">
+				<span class="bh-rec">REC</span>
+				<span class="bh-hero__cap" data-hero-cap="" style="opacity: 1; visibility: inherit;">Jewellery campaign · Sample</span>
+			</div>
+							<div class="bh-hero__dots" role="tablist" aria-label="Choose slide">
+											<button type="button" class="bh-hero__dot is-done" data-go="0" data-hud="Sample campaign · AI-assisted · Art-directed" role="tab" aria-selected="false">
+							<span class="bh-hero__dot-num">01</span>
+							<span class="bh-hero__dot-bar"><i style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);"></i></span>
+							<span class="screen-reader-text">Your next campaign,
+without the photoshoot.</span>
+						</button>
+											<button type="button" class="bh-hero__dot is-active" data-go="1" data-hud="Jewellery campaign · Sample" role="tab" aria-selected="true">
+							<span class="bh-hero__dot-num">02</span>
+							<span class="bh-hero__dot-bar"><i style="translate: none; rotate: none; scale: none; transform: translate3d(0px, 0px, 0px) scale(0.1007, 1);"></i></span>
+							<span class="screen-reader-text">Every piece, worn
+the way it should shine.</span>
+						</button>
+											<button type="button" class="bh-hero__dot" data-go="2" data-hud="Beauty campaign · Sample" role="tab" aria-selected="false">
+							<span class="bh-hero__dot-num">03</span>
+							<span class="bh-hero__dot-bar"><i style="translate: none; rotate: none; scale: none; transform: scale(0, 1);"></i></span>
+							<span class="screen-reader-text">Beauty campaigns,
+ready before launch day.</span>
+						</button>
+									</div>
+						<span class="bh-hero__reg bh-hero__reg--br" aria-hidden="true"></span>
+		</div>
+	</div>
+</section>
+
+
+<div class="wp-block-group bh-sec bh-sec--value"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<div class="wp-block-group bh-grid bh-grid--3 bh-values"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<div class="wp-block-group bh-value"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<p class="bh-cardx__num wp-block-paragraph">What I do</p>
+
+
+<p class="bh-value__text wp-block-paragraph">Campaign imagery for <em>fashion, sarees, jewellery and beauty</em> brands, created with AI and directed like a real shoot.</p>
+
+</div></div>
+
+
+<div class="wp-block-group bh-value"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<p class="bh-cardx__num wp-block-paragraph">Who it is for</p>
+
+
+<p class="bh-value__text wp-block-paragraph">Brands, boutiques and designers who need <em>fresh visuals for every collection</em>, season and launch.</p>
+
+</div></div>
+
+
+<div class="wp-block-group bh-value"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<p class="bh-cardx__num wp-block-paragraph">What you save</p>
+
+
+<p class="bh-value__text wp-block-paragraph">The model, studio, location, travel, styling team and <em>weeks of waiting</em> that a photoshoot needs.</p>
+
+</div></div>
+
+</div></div>
+
+</div></div>
+
+
+		<section class="bh-section bh-section--dark bh-featured">
+			<div class="bh-wrap">
+					<header class="bh-sec-head bh-reveal">
+		<span class="bh-sec-head__num">01 —</span>
+		<h2 class="bh-sec-head__title">Sample <em>campaigns</em></h2>
+					<a class="bh-link" href="https://bhuteshalabs.free.nf/portfolio/">All shoots</a>
+			</header>
+										<p class="bh-page-head__intro bh-featured__note bh-reveal">Every frame here is a sample, created in-house. Your product, at this quality.</p>
+								<div class="bh-strip">
+					<div class="bh-strip__track" data-strip="">
+						<article class="bh-strip__item post-103 shoot type-shoot status-publish has-post-thumbnail hentry shoot_category-editorial">
+	<a class="bh-shoot-card" href="https://bhuteshalabs.free.nf/portfolio/chicks-jasmine/">
+		<div class="bh-sheet__frame" style="position:relative">
+			<figure class="bh-media bh-frame-square bh-vf"><img width="900" height="900" src="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/photo-01-900x900.png" class="attachment-bh-square size-bh-square" alt="Chicks &amp; Jasmine" sizes="auto, (max-width: 640px) 80vw, 400px" loading="lazy" decoding="async" srcset="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/photo-01-900x900.png 900w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/photo-01-150x150.png 150w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/photo-01-300x300.png 300w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/photo-01-768x768.png 768w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/photo-01.png 1024w" draggable="false"></figure><span class="bh-badge bh-badge--new bh-badge--on-image">New</span>		</div>
+		<div class="bh-shoot-card__info">
+			<div class="bh-shoot-card__meta bh-mono">
+				<span class="bh-sheet__num">01A</span>
+									<span>Editorial</span>
+							</div>
+			<h3 class="bh-shoot-card__title">Chicks &amp; Jasmine</h3>
+							<span class="bh-hud bh-shoot-card__hud">Medium three-quarter portrait lens · Warm · Peach-copper/rose-gold handloom silk-cotton saree with a fine woven texture and wide muted gold zari border · Traditional gold jhumka earrings</span>
+					</div>
+	</a>
+</article>
+<article class="bh-strip__item post-97 shoot type-shoot status-publish has-post-thumbnail hentry shoot_category-editorial">
+	<a class="bh-shoot-card" href="https://bhuteshalabs.free.nf/portfolio/the-intimate-muse/">
+		<div class="bh-sheet__frame" style="position:relative">
+			<figure class="bh-media bh-frame-square bh-vf"><img width="896" height="900" src="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/93f0f1b5fd68e2a8a844ac6085b515b3-896x900.jpg" class="attachment-bh-square size-bh-square" alt="The Intimate Muse" sizes="auto, (max-width: 640px) 80vw, 400px" loading="lazy" decoding="async" srcset="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/93f0f1b5fd68e2a8a844ac6085b515b3-896x900.jpg 896w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/93f0f1b5fd68e2a8a844ac6085b515b3-150x150.jpg 150w" draggable="false"></figure><span class="bh-badge bh-badge--new bh-badge--on-image">New</span>		</div>
+		<div class="bh-shoot-card__info">
+			<div class="bh-shoot-card__meta bh-mono">
+				<span class="bh-sheet__num">02A</span>
+									<span>Editorial</span>
+							</div>
+			<h3 class="bh-shoot-card__title">The Intimate Muse</h3>
+							<span class="bh-hud bh-shoot-card__hud">Medium portrait lens · Soft · Deep burgundy/maroon three-piece satin and floral lace ensemble featuring a lace-trimmed long-line robe with delicate scalloped cuffs · Layered delicate gold chain necklaces</span>
+					</div>
+	</a>
+</article>
+<article class="bh-strip__item post-94 shoot type-shoot status-publish has-post-thumbnail hentry shoot_category-beauty-makeup">
+	<a class="bh-shoot-card" href="https://bhuteshalabs.free.nf/portfolio/soundarya-glow/">
+		<div class="bh-sheet__frame" style="position:relative">
+			<figure class="bh-media bh-frame-square bh-vf"><img width="900" height="900" src="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261217_012754878-900x900.jpg" class="attachment-bh-square size-bh-square" alt="Soundarya Glow" sizes="auto, (max-width: 640px) 80vw, 400px" loading="lazy" decoding="async" srcset="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261217_012754878-900x900.jpg 900w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261217_012754878-150x150.jpg 150w" draggable="false"></figure><span class="bh-badge bh-badge--new bh-badge--on-image">New</span>		</div>
+		<div class="bh-shoot-card__info">
+			<div class="bh-shoot-card__meta bh-mono">
+				<span class="bh-sheet__num">03A</span>
+									<span>Beauty &amp; Makeup</span>
+							</div>
+			<h3 class="bh-shoot-card__title">Soundarya Glow</h3>
+							<span class="bh-hud bh-shoot-card__hud">Medium close-up portrait lens · Soft diffused daylight · Multi-coloured silk-like saree · necklaces</span>
+					</div>
+	</a>
+</article>
+<article class="bh-strip__item post-91 shoot type-shoot status-publish has-post-thumbnail hentry shoot_category-fashion">
+	<a class="bh-shoot-card" href="https://bhuteshalabs.free.nf/portfolio/the-aurevia-chrono/">
+		<div class="bh-sheet__frame" style="position:relative">
+			<figure class="bh-media bh-frame-square bh-vf"><img width="900" height="900" src="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261217_011857541-900x900.jpg" class="attachment-bh-square size-bh-square" alt="The Aurevia Chrono" sizes="auto, (max-width: 640px) 80vw, 400px" loading="lazy" decoding="async" srcset="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261217_011857541-900x900.jpg 900w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261217_011857541-150x150.jpg 150w" draggable="false"></figure><span class="bh-badge bh-badge--new bh-badge--on-image">New</span>		</div>
+		<div class="bh-shoot-card__info">
+			<div class="bh-shoot-card__meta bh-mono">
+				<span class="bh-sheet__num">04A</span>
+									<span>Fashion</span>
+							</div>
+			<h3 class="bh-shoot-card__title">The Aurevia Chrono</h3>
+							<span class="bh-hud bh-shoot-card__hud">Medium portrait lens · Soft natural directional daylight streaming through the window on the left · Multi-coloured silk-like saree · Gold-toned stainless steel wristwatch with a classic round light dial and metallic link strap on the left wrist</span>
+					</div>
+	</a>
+</article>
+<article class="bh-strip__item post-88 shoot type-shoot status-publish has-post-thumbnail hentry shoot_category-editorial">
+	<a class="bh-shoot-card" href="https://bhuteshalabs.free.nf/portfolio/riverbank-shade/">
+		<div class="bh-sheet__frame" style="position:relative">
+			<figure class="bh-media bh-frame-square bh-vf"><img width="900" height="900" src="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261216_094350051-900x900.jpg" class="attachment-bh-square size-bh-square" alt="Riverbank Shade" sizes="auto, (max-width: 640px) 80vw, 400px" loading="lazy" decoding="async" srcset="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261216_094350051-900x900.jpg 900w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261216_094350051-300x300.jpg 300w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261216_094350051-150x150.jpg 150w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261216_094350051-768x768.jpg 768w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261216_094350051.jpg 1024w" draggable="false"></figure><span class="bh-badge bh-badge--new bh-badge--on-image">New</span>		</div>
+		<div class="bh-shoot-card__info">
+			<div class="bh-shoot-card__meta bh-mono">
+				<span class="bh-sheet__num">05A</span>
+									<span>Editorial</span>
+							</div>
+			<h3 class="bh-shoot-card__title">Riverbank Shade</h3>
+							<span class="bh-hud bh-shoot-card__hud">Medium portrait lens · Dappled natural daylight · Olive green cotton-like skirt · Thin gold waist chain</span>
+					</div>
+	</a>
+</article>
+<article class="bh-strip__item post-85 shoot type-shoot status-publish has-post-thumbnail hentry shoot_category-bridal-ethnic">
+	<a class="bh-shoot-card" href="https://bhuteshalabs.free.nf/portfolio/armlets-sandstone/">
+		<div class="bh-sheet__frame" style="position:relative">
+			<figure class="bh-media bh-frame-square bh-vf"><img width="900" height="900" src="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261215_224829765-900x900.jpg" class="attachment-bh-square size-bh-square" alt="Armlets &amp; Sandstone" sizes="auto, (max-width: 640px) 80vw, 400px" loading="lazy" decoding="async" srcset="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261215_224829765-900x900.jpg 900w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261215_224829765-300x300.jpg 300w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261215_224829765-150x150.jpg 150w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261215_224829765-768x768.jpg 768w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261215_224829765.jpg 1024w" draggable="false"></figure><span class="bh-badge bh-badge--new bh-badge--on-image">New</span>		</div>
+		<div class="bh-shoot-card__info">
+			<div class="bh-shoot-card__meta bh-mono">
+				<span class="bh-sheet__num">06A</span>
+									<span>Bridal &amp; Ethnic</span>
+							</div>
+			<h3 class="bh-shoot-card__title">Armlets &amp; Sandstone</h3>
+							<span class="bh-hud bh-shoot-card__hud">Medium portrait lens · Soft directional light · Crimson and black silk-like ensemble · Layered gold temple necklaces</span>
+					</div>
+	</a>
+</article>
+<article class="bh-strip__item post-82 shoot type-shoot status-publish has-post-thumbnail hentry shoot_category-sarees">
+	<a class="bh-shoot-card" href="https://bhuteshalabs.free.nf/portfolio/the-corridor-musecollection/">
+		<div class="bh-sheet__frame" style="position:relative">
+			<figure class="bh-media bh-frame-square bh-vf"><img width="900" height="900" src="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Comparing_three-point_curve_poses_f0634aed-1-900x900.jpg" class="attachment-bh-square size-bh-square" alt="The Corridor MuseCOLLECTION" sizes="auto, (max-width: 640px) 80vw, 400px" loading="lazy" decoding="async" srcset="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Comparing_three-point_curve_poses_f0634aed-1-900x900.jpg 900w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Comparing_three-point_curve_poses_f0634aed-1-300x300.jpg 300w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Comparing_three-point_curve_poses_f0634aed-1-150x150.jpg 150w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Comparing_three-point_curve_poses_f0634aed-1-768x768.jpg 768w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Comparing_three-point_curve_poses_f0634aed-1.jpg 1024w" draggable="false"></figure><span class="bh-badge bh-badge--new bh-badge--on-image">New</span>		</div>
+		<div class="bh-shoot-card__info">
+			<div class="bh-shoot-card__meta bh-mono">
+				<span class="bh-sheet__num">07A</span>
+									<span>Sarees</span>
+							</div>
+			<h3 class="bh-shoot-card__title">The Corridor MuseCOLLECTION</h3>
+					</div>
+	</a>
+</article>
+<article class="bh-strip__item post-70 shoot type-shoot status-publish has-post-thumbnail hentry shoot_category-sarees">
+	<a class="bh-shoot-card" href="https://bhuteshalabs.free.nf/portfolio/temple-steps/">
+		<div class="bh-sheet__frame" style="position:relative">
+			<figure class="bh-media bh-frame-square bh-vf"><img width="900" height="900" src="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261213_012322531-900x900.jpg" class="attachment-bh-square size-bh-square" alt="Temple Steps" sizes="auto, (max-width: 640px) 80vw, 400px" loading="lazy" decoding="async" srcset="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261213_012322531-900x900.jpg 900w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261213_012322531-300x300.jpg 300w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261213_012322531-150x150.jpg 150w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261213_012322531-768x768.jpg 768w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261213_012322531.jpg 1024w" draggable="false"></figure><span class="bh-badge bh-badge--new bh-badge--on-image">New</span>		</div>
+		<div class="bh-shoot-card__info">
+			<div class="bh-shoot-card__meta bh-mono">
+				<span class="bh-sheet__num">08A</span>
+									<span>Sarees</span>
+							</div>
+			<h3 class="bh-shoot-card__title">Temple Steps</h3>
+							<span class="bh-hud bh-shoot-card__hud">Medium-full portrait lens · Soft diffused daylight · Multi-coloured silk-like saree · Gold choker necklace</span>
+					</div>
+	</a>
+</article>
+					</div>
+					<div class="bh-strip__nav" style="margin-top:22px">
+						<button class="bh-strip__btn" type="button" data-strip-prev="" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"></path></svg></button>
+						<button class="bh-strip__btn" type="button" data-strip-next="" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></button>
+					</div>
+				</div>
+			</div>
+		</section>
+		
+<section class="bh-section bh-roi" id="photoshoot-cost">
+	<div class="bh-wrap">
+		<header class="bh-roi__head bh-reveal">
+			<p class="bh-kicker">Return on investment</p>
+			<h2 class="bh-roi__title">The real cost of a <em>photoshoot</em>.</h2>
+			<p class="bh-page-head__intro">A traditional shoot is many bills, many people and one fixed day. Here is what changes.</p>
+		</header>
+
+		<div class="bh-roi__grid">
+			<div class="bh-compare bh-reveal">
+				<div class="bh-compare__old">
+					<p class="bh-compare__label">A traditional photoshoot</p>
+					<ul>
+													<li>Model &amp; agency fees</li>
+													<li>Photographer &amp; assistants</li>
+													<li>Studio or location hire</li>
+													<li>Travel, permits &amp; weather risk</li>
+													<li>Hair, make-up &amp; styling team</li>
+													<li>Reshoots for missed details</li>
+													<li>Weeks from plan to final images</li>
+											</ul>
+				</div>
+				<div class="bh-compare__new">
+					<p class="bh-compare__label">With Bhutesha Labs</p>
+					<ul>
+													<li>One brief from you</li>
+													<li>One clear quote</li>
+													<li>Any location, any season</li>
+													<li>The same muse every time</li>
+													<li>Changes without a reshoot</li>
+													<li>First frames in days</li>
+											</ul>
+				</div>
+			</div>
+
+			<form class="bh-calc bh-form bh-reveal" data-bh-calc="" data-contact="https://bhuteshalabs.free.nf/contact/" onsubmit="return false">
+				<p class="bh-calc__kicker bh-mono">Calculator</p>
+				<h3 class="bh-calc__title">What does your next shoot cost?</h3>
+				<p class="bh-calc__help">Enter your own typical costs in ₹. Leave any line at 0.</p>
+				<div class="bh-calc__fields">
+											<p class="bh-f"><label for="bh-calc-model">Model &amp; agency</label><input id="bh-calc-model" type="number" inputmode="numeric" min="0" step="500" value="0" data-cost=""></p>
+											<p class="bh-f"><label for="bh-calc-photo">Photographer &amp; crew</label><input id="bh-calc-photo" type="number" inputmode="numeric" min="0" step="500" value="0" data-cost=""></p>
+											<p class="bh-f"><label for="bh-calc-studio">Studio / location</label><input id="bh-calc-studio" type="number" inputmode="numeric" min="0" step="500" value="0" data-cost=""></p>
+											<p class="bh-f"><label for="bh-calc-travel">Travel &amp; logistics</label><input id="bh-calc-travel" type="number" inputmode="numeric" min="0" step="500" value="0" data-cost=""></p>
+											<p class="bh-f"><label for="bh-calc-style">Styling &amp; make-up</label><input id="bh-calc-style" type="number" inputmode="numeric" min="0" step="500" value="0" data-cost=""></p>
+											<p class="bh-f"><label for="bh-calc-other">Other costs</label><input id="bh-calc-other" type="number" inputmode="numeric" min="0" step="500" value="0" data-cost=""></p>
+										<p class="bh-f"><label for="bh-calc-images">Final images you get</label><input id="bh-calc-images" type="number" inputmode="numeric" min="1" step="1" value="10" data-images=""></p>
+				</div>
+				<div class="bh-calc__result" aria-live="polite">
+					<div><span class="bh-mono">Total shoot cost</span><strong data-total="">₹0</strong></div>
+					<div><span class="bh-mono">Cost per image</span><strong data-per="">₹0</strong></div>
+				</div>
+				<p class="bh-cta-link"><a href="https://bhuteshalabs.free.nf/contact/" data-calc-cta="">Get a quote to compare</a></p>
+				<p class="bh-calc__note">Your numbers stay in your browser. They are only added to your enquiry if you click the button.</p>
+			</form>
+		</div>
+	</div>
+</section>
+
+		<section class="bh-section bh-sheet-section">
+			<div class="bh-wrap">
+					<header class="bh-sec-head bh-reveal">
+		<span class="bh-sec-head__num">02 —</span>
+		<h2 class="bh-sec-head__title">The <em>range</em></h2>
+					<a class="bh-link" href="https://bhuteshalabs.free.nf/portfolio/">Open portfolio</a>
+			</header>
+										<p class="bh-page-head__intro bh-reveal" style="margin:-24px 0 40px">Fashion, sarees, bridal, jewellery, beauty, men and kids: one studio for every category you sell.</p>
+								<div class="bh-sheet">
+					<article class="bh-sheet__item bh-reveal post-103 shoot type-shoot status-publish has-post-thumbnail hentry shoot_category-editorial">
+	<a class="bh-shoot-card" href="https://bhuteshalabs.free.nf/portfolio/chicks-jasmine/">
+		<div class="bh-sheet__frame" style="position:relative">
+			<figure class="bh-media bh-frame-square bh-vf"><img width="900" height="900" src="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/photo-01-900x900.png" class="attachment-bh-square size-bh-square" alt="Chicks &amp; Jasmine" sizes="auto, (max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" loading="lazy" decoding="async" srcset="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/photo-01-900x900.png 900w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/photo-01-150x150.png 150w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/photo-01-300x300.png 300w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/photo-01-768x768.png 768w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/photo-01.png 1024w" draggable="false"></figure><span class="bh-badge bh-badge--new bh-badge--on-image">New</span>		</div>
+		<div class="bh-shoot-card__info">
+			<div class="bh-shoot-card__meta bh-mono">
+				<span class="bh-sheet__num">01A</span>
+									<span>Editorial</span>
+							</div>
+			<h3 class="bh-shoot-card__title">Chicks &amp; Jasmine</h3>
+							<span class="bh-hud bh-shoot-card__hud">Medium three-quarter portrait lens · Warm · Peach-copper/rose-gold handloom silk-cotton saree with a fine woven texture and wide muted gold zari border · Traditional gold jhumka earrings</span>
+					</div>
+	</a>
+</article>
+<article class="bh-sheet__item bh-reveal post-97 shoot type-shoot status-publish has-post-thumbnail hentry shoot_category-editorial">
+	<a class="bh-shoot-card" href="https://bhuteshalabs.free.nf/portfolio/the-intimate-muse/">
+		<div class="bh-sheet__frame" style="position:relative">
+			<figure class="bh-media bh-frame-square bh-vf"><img width="896" height="900" src="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/93f0f1b5fd68e2a8a844ac6085b515b3-896x900.jpg" class="attachment-bh-square size-bh-square" alt="The Intimate Muse" sizes="auto, (max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" loading="lazy" decoding="async" srcset="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/93f0f1b5fd68e2a8a844ac6085b515b3-896x900.jpg 896w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/93f0f1b5fd68e2a8a844ac6085b515b3-150x150.jpg 150w" draggable="false"></figure><span class="bh-badge bh-badge--new bh-badge--on-image">New</span>		</div>
+		<div class="bh-shoot-card__info">
+			<div class="bh-shoot-card__meta bh-mono">
+				<span class="bh-sheet__num">02A</span>
+									<span>Editorial</span>
+							</div>
+			<h3 class="bh-shoot-card__title">The Intimate Muse</h3>
+							<span class="bh-hud bh-shoot-card__hud">Medium portrait lens · Soft · Deep burgundy/maroon three-piece satin and floral lace ensemble featuring a lace-trimmed long-line robe with delicate scalloped cuffs · Layered delicate gold chain necklaces</span>
+					</div>
+	</a>
+</article>
+<article class="bh-sheet__item bh-reveal post-94 shoot type-shoot status-publish has-post-thumbnail hentry shoot_category-beauty-makeup">
+	<a class="bh-shoot-card" href="https://bhuteshalabs.free.nf/portfolio/soundarya-glow/">
+		<div class="bh-sheet__frame" style="position:relative">
+			<figure class="bh-media bh-frame-square bh-vf"><img width="900" height="900" src="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261217_012754878-900x900.jpg" class="attachment-bh-square size-bh-square" alt="Soundarya Glow" sizes="auto, (max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" loading="lazy" decoding="async" srcset="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261217_012754878-900x900.jpg 900w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261217_012754878-150x150.jpg 150w" draggable="false"></figure><span class="bh-badge bh-badge--new bh-badge--on-image">New</span>		</div>
+		<div class="bh-shoot-card__info">
+			<div class="bh-shoot-card__meta bh-mono">
+				<span class="bh-sheet__num">03A</span>
+									<span>Beauty &amp; Makeup</span>
+							</div>
+			<h3 class="bh-shoot-card__title">Soundarya Glow</h3>
+							<span class="bh-hud bh-shoot-card__hud">Medium close-up portrait lens · Soft diffused daylight · Multi-coloured silk-like saree · necklaces</span>
+					</div>
+	</a>
+</article>
+<article class="bh-sheet__item bh-reveal post-91 shoot type-shoot status-publish has-post-thumbnail hentry shoot_category-fashion">
+	<a class="bh-shoot-card" href="https://bhuteshalabs.free.nf/portfolio/the-aurevia-chrono/">
+		<div class="bh-sheet__frame" style="position:relative">
+			<figure class="bh-media bh-frame-square bh-vf"><img width="900" height="900" src="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261217_011857541-900x900.jpg" class="attachment-bh-square size-bh-square" alt="The Aurevia Chrono" sizes="auto, (max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" loading="lazy" decoding="async" srcset="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261217_011857541-900x900.jpg 900w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261217_011857541-150x150.jpg 150w" draggable="false"></figure><span class="bh-badge bh-badge--new bh-badge--on-image">New</span>		</div>
+		<div class="bh-shoot-card__info">
+			<div class="bh-shoot-card__meta bh-mono">
+				<span class="bh-sheet__num">04A</span>
+									<span>Fashion</span>
+							</div>
+			<h3 class="bh-shoot-card__title">The Aurevia Chrono</h3>
+							<span class="bh-hud bh-shoot-card__hud">Medium portrait lens · Soft natural directional daylight streaming through the window on the left · Multi-coloured silk-like saree · Gold-toned stainless steel wristwatch with a classic round light dial and metallic link strap on the left wrist</span>
+					</div>
+	</a>
+</article>
+<article class="bh-sheet__item bh-reveal post-88 shoot type-shoot status-publish has-post-thumbnail hentry shoot_category-editorial">
+	<a class="bh-shoot-card" href="https://bhuteshalabs.free.nf/portfolio/riverbank-shade/">
+		<div class="bh-sheet__frame" style="position:relative">
+			<figure class="bh-media bh-frame-square bh-vf"><img width="900" height="900" src="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261216_094350051-900x900.jpg" class="attachment-bh-square size-bh-square" alt="Riverbank Shade" sizes="auto, (max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" loading="lazy" decoding="async" srcset="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261216_094350051-900x900.jpg 900w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261216_094350051-300x300.jpg 300w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261216_094350051-150x150.jpg 150w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261216_094350051-768x768.jpg 768w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261216_094350051.jpg 1024w" draggable="false"></figure><span class="bh-badge bh-badge--new bh-badge--on-image">New</span>		</div>
+		<div class="bh-shoot-card__info">
+			<div class="bh-shoot-card__meta bh-mono">
+				<span class="bh-sheet__num">05A</span>
+									<span>Editorial</span>
+							</div>
+			<h3 class="bh-shoot-card__title">Riverbank Shade</h3>
+							<span class="bh-hud bh-shoot-card__hud">Medium portrait lens · Dappled natural daylight · Olive green cotton-like skirt · Thin gold waist chain</span>
+					</div>
+	</a>
+</article>
+<article class="bh-sheet__item bh-reveal post-85 shoot type-shoot status-publish has-post-thumbnail hentry shoot_category-bridal-ethnic">
+	<a class="bh-shoot-card" href="https://bhuteshalabs.free.nf/portfolio/armlets-sandstone/">
+		<div class="bh-sheet__frame" style="position:relative">
+			<figure class="bh-media bh-frame-square bh-vf"><img width="900" height="900" src="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261215_224829765-900x900.jpg" class="attachment-bh-square size-bh-square" alt="Armlets &amp; Sandstone" sizes="auto, (max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" loading="lazy" decoding="async" srcset="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261215_224829765-900x900.jpg 900w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261215_224829765-300x300.jpg 300w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261215_224829765-150x150.jpg 150w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261215_224829765-768x768.jpg 768w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261215_224829765.jpg 1024w" draggable="false"></figure><span class="bh-badge bh-badge--new bh-badge--on-image">New</span>		</div>
+		<div class="bh-shoot-card__info">
+			<div class="bh-shoot-card__meta bh-mono">
+				<span class="bh-sheet__num">06A</span>
+									<span>Bridal &amp; Ethnic</span>
+							</div>
+			<h3 class="bh-shoot-card__title">Armlets &amp; Sandstone</h3>
+							<span class="bh-hud bh-shoot-card__hud">Medium portrait lens · Soft directional light · Crimson and black silk-like ensemble · Layered gold temple necklaces</span>
+					</div>
+	</a>
+</article>
+<article class="bh-sheet__item bh-reveal post-82 shoot type-shoot status-publish has-post-thumbnail hentry shoot_category-sarees">
+	<a class="bh-shoot-card" href="https://bhuteshalabs.free.nf/portfolio/the-corridor-musecollection/">
+		<div class="bh-sheet__frame" style="position:relative">
+			<figure class="bh-media bh-frame-square bh-vf"><img width="900" height="900" src="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Comparing_three-point_curve_poses_f0634aed-1-900x900.jpg" class="attachment-bh-square size-bh-square" alt="The Corridor MuseCOLLECTION" sizes="auto, (max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" loading="lazy" decoding="async" srcset="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Comparing_three-point_curve_poses_f0634aed-1-900x900.jpg 900w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Comparing_three-point_curve_poses_f0634aed-1-300x300.jpg 300w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Comparing_three-point_curve_poses_f0634aed-1-150x150.jpg 150w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Comparing_three-point_curve_poses_f0634aed-1-768x768.jpg 768w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Comparing_three-point_curve_poses_f0634aed-1.jpg 1024w" draggable="false"></figure><span class="bh-badge bh-badge--new bh-badge--on-image">New</span>		</div>
+		<div class="bh-shoot-card__info">
+			<div class="bh-shoot-card__meta bh-mono">
+				<span class="bh-sheet__num">07A</span>
+									<span>Sarees</span>
+							</div>
+			<h3 class="bh-shoot-card__title">The Corridor MuseCOLLECTION</h3>
+					</div>
+	</a>
+</article>
+<article class="bh-sheet__item bh-reveal post-70 shoot type-shoot status-publish has-post-thumbnail hentry shoot_category-sarees">
+	<a class="bh-shoot-card" href="https://bhuteshalabs.free.nf/portfolio/temple-steps/">
+		<div class="bh-sheet__frame" style="position:relative">
+			<figure class="bh-media bh-frame-square bh-vf"><img width="900" height="900" src="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261213_012322531-900x900.jpg" class="attachment-bh-square size-bh-square" alt="Temple Steps" sizes="auto, (max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" loading="lazy" decoding="async" srcset="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261213_012322531-900x900.jpg 900w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261213_012322531-300x300.jpg 300w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261213_012322531-150x150.jpg 150w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261213_012322531-768x768.jpg 768w, https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/Polish_20261213_012322531.jpg 1024w" draggable="false"></figure><span class="bh-badge bh-badge--new bh-badge--on-image">New</span>		</div>
+		<div class="bh-shoot-card__info">
+			<div class="bh-shoot-card__meta bh-mono">
+				<span class="bh-sheet__num">08A</span>
+									<span>Sarees</span>
+							</div>
+			<h3 class="bh-shoot-card__title">Temple Steps</h3>
+							<span class="bh-hud bh-shoot-card__hud">Medium-full portrait lens · Soft diffused daylight · Multi-coloured silk-like saree · Gold choker necklace</span>
+					</div>
+	</a>
+</article>
+				</div>
+			</div>
+		</section>
+		
+
+	<section class="bh-section bh-section--dark">
+		<div class="bh-wrap">
+				<header class="bh-sec-head bh-reveal">
+		<span class="bh-sec-head__num">03 —</span>
+		<h2 class="bh-sec-head__title">What brands <em>get</em></h2>
+					<a class="bh-link" href="https://bhuteshalabs.free.nf/contact/">Discuss a project</a>
+			</header>
+				<ul class="bh-services">
+									<li class="bh-service bh-reveal">
+						<span class="bh-service__num">01</span>
+						<span class="bh-service__title">Saree &amp; ethnic wear</span>
+						<span class="bh-service__desc">Sarees, lehengas, salwar suits and kurtas styled on a consistent model for catalogues, ads and social media.</span>
+					</li>
+									<li class="bh-service bh-reveal">
+						<span class="bh-service__num">02</span>
+						<span class="bh-service__title">Bridal &amp; wedding</span>
+						<span class="bh-service__desc">Bridal looks, trousseau collections and wedding-season campaigns for designers and boutiques.</span>
+					</li>
+									<li class="bh-service bh-reveal">
+						<span class="bh-service__num">03</span>
+						<span class="bh-service__title">Fashion &amp; apparel</span>
+						<span class="bh-service__desc">Couture, western wear, lookbooks and e-commerce model visuals for women, men and kids.</span>
+					</li>
+									<li class="bh-service bh-reveal">
+						<span class="bh-service__num">04</span>
+						<span class="bh-service__title">Garment &amp; concept design</span>
+						<span class="bh-service__desc">New garment ideas visualised before production: silhouette, fabric, colour and drape.</span>
+					</li>
+									<li class="bh-service bh-reveal">
+						<span class="bh-service__num">05</span>
+						<span class="bh-service__title">Jewellery campaigns</span>
+						<span class="bh-service__desc">Gold, diamond, silver and fashion jewellery: close-ups, bridal sets and editorial ads.</span>
+					</li>
+									<li class="bh-service bh-reveal">
+						<span class="bh-service__num">06</span>
+						<span class="bh-service__title">Beauty, makeup &amp; skincare</span>
+						<span class="bh-service__desc">Cosmetics, skincare and haircare visuals with flawless skin and detail close-ups.</span>
+					</li>
+									<li class="bh-service bh-reveal">
+						<span class="bh-service__num">07</span>
+						<span class="bh-service__title">Magazine covers &amp; editorials</span>
+						<span class="bh-service__desc">Cover concepts, editorial stories, mastheads and spreads.</span>
+					</li>
+									<li class="bh-service bh-reveal">
+						<span class="bh-service__num">08</span>
+						<span class="bh-service__title">Art &amp; concept imagery</span>
+						<span class="bh-service__desc">Pure imagination: art frames, characters and worlds with no limits.</span>
+					</li>
+									<li class="bh-service bh-reveal">
+						<span class="bh-service__num">09</span>
+						<span class="bh-service__title">Brand muse &amp; moodboards</span>
+						<span class="bh-service__desc">A consistent AI model for your brand, plus Shoot Cards and references for real photoshoots.</span>
+					</li>
+							</ul>
+		</div>
+	</section>
+	
+<section class="bh-section bh-section--paper bh-ind-home">
+	<div class="bh-wrap">
+			<header class="bh-sec-head bh-reveal">
+		<span class="bh-sec-head__num"></span>
+		<h2 class="bh-sec-head__title">Made for <em>every category</em> you sell.</h2>
+					<a class="bh-link" href="https://bhuteshalabs.free.nf/services/#industries">See ads by industry</a>
+			</header>
+			<p class="bh-page-head__intro bh-reveal" style="margin:-24px 0 32px">Wherever a model helps sell the product, Bhutesha Labs can create the campaign.</p>
+		<ul class="bh-ind-home__list bh-reveal">
+							<li><a href="https://bhuteshalabs.free.nf/services/#ind-sarees"><span class="bh-ind-home__name">Sarees &amp; ethnic wear</span><span class="bh-ind-home__ads">Catalogue images for every new design · Drape, pallu and border close-ups</span></a></li>
+							<li><a href="https://bhuteshalabs.free.nf/services/#ind-bridal"><span class="bh-ind-home__name">Bridal &amp; wedding wear</span><span class="bh-ind-home__ads">Bridal lookbook stories · Trousseau collection campaigns</span></a></li>
+							<li><a href="https://bhuteshalabs.free.nf/services/#ind-jewellery"><span class="bh-ind-home__name">Jewellery</span><span class="bh-ind-home__ads">Worn close-up shots · Bridal jewellery sets</span></a></li>
+							<li><a href="https://bhuteshalabs.free.nf/services/#ind-western"><span class="bh-ind-home__name">Western wear &amp; dresses</span><span class="bh-ind-home__ads">E-commerce on-model images · Seasonal lookbooks</span></a></li>
+							<li><a href="https://bhuteshalabs.free.nf/services/#ind-bags"><span class="bh-ind-home__name">Handbags &amp; clutches</span><span class="bh-ind-home__ads">Carried-on-model shots · Outfit and bag styling</span></a></li>
+							<li><a href="https://bhuteshalabs.free.nf/services/#ind-footwear"><span class="bh-ind-home__name">Footwear</span><span class="bh-ind-home__ads">Worn and walking shots · Outfit pairing campaigns</span></a></li>
+							<li><a href="https://bhuteshalabs.free.nf/services/#ind-accessories"><span class="bh-ind-home__name">Watches, eyewear &amp; accessories</span><span class="bh-ind-home__ads">Worn close-ups · Lifestyle portraits</span></a></li>
+							<li><a href="https://bhuteshalabs.free.nf/services/#ind-beauty"><span class="bh-ind-home__name">Beauty &amp; cosmetics</span><span class="bh-ind-home__ads">Shade and look visuals · Close-up beauty portraits</span></a></li>
+							<li><a href="https://bhuteshalabs.free.nf/services/#ind-skincare"><span class="bh-ind-home__name">Skincare</span><span class="bh-ind-home__ads">Glow and texture close-ups · Routine and ritual stories</span></a></li>
+							<li><a href="https://bhuteshalabs.free.nf/services/#ind-haircare"><span class="bh-ind-home__name">Haircare &amp; salons</span><span class="bh-ind-home__ads">Shine and texture close-ups · Hairstyle lookbooks</span></a></li>
+							<li><a href="https://bhuteshalabs.free.nf/services/#ind-fragrance"><span class="bh-ind-home__name">Fragrance</span><span class="bh-ind-home__ads">Mood campaign visuals · Bottle and model compositions</span></a></li>
+							<li><a href="https://bhuteshalabs.free.nf/services/#ind-activewear"><span class="bh-ind-home__name">Activewear &amp; yoga</span><span class="bh-ind-home__ads">Action and pose shots · Everyday athleisure lifestyle</span></a></li>
+							<li><a href="https://bhuteshalabs.free.nf/services/#ind-loungewear"><span class="bh-ind-home__name">Nightwear &amp; loungewear</span><span class="bh-ind-home__ads">Tasteful on-model catalogue images · Home and comfort lifestyle stories</span></a></li>
+							<li><a href="https://bhuteshalabs.free.nf/services/#ind-kids"><span class="bh-ind-home__name">Kids &amp; family fashion</span><span class="bh-ind-home__ads">Mother and child matching sets · Festive family campaigns</span></a></li>
+							<li><a href="https://bhuteshalabs.free.nf/services/#ind-textiles"><span class="bh-ind-home__name">Fabrics &amp; textiles</span><span class="bh-ind-home__ads">Fabric-to-garment concept visuals · Swatch-to-look presentations</span></a></li>
+							<li><a href="https://bhuteshalabs.free.nf/services/#ind-home"><span class="bh-ind-home__name">Home &amp; lifestyle</span><span class="bh-ind-home__ads">Lifestyle room scenes · Festive home campaigns</span></a></li>
+					</ul>
+	</div>
+</section>
+
+
+<div class="wp-block-group bh-sec bh-sec--paper"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<p class="bh-kicker wp-block-paragraph">What you gain</p>
+
+
+<h2 class="wp-block-heading bh-h">Why brands <em>choose</em> this way.</h2>
+
+
+<div class="wp-block-group bh-grid bh-grid--3"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<div class="wp-block-group bh-cardx"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<p class="bh-cardx__num wp-block-paragraph">01</p>
+
+
+<h3 class="wp-block-heading bh-cardx__title">Launch faster</h3>
+
+
+<p class="bh-cardx__text wp-block-paragraph">Show a new collection online before the physical shoot, or instead of it.</p>
+
+</div></div>
+
+
+<div class="wp-block-group bh-cardx"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<p class="bh-cardx__num wp-block-paragraph">02</p>
+
+
+<h3 class="wp-block-heading bh-cardx__title">Test before you spend</h3>
+
+
+<p class="bh-cardx__text wp-block-paragraph">Explore several campaign directions, then invest only in the one that works.</p>
+
+</div></div>
+
+
+<div class="wp-block-group bh-cardx"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<p class="bh-cardx__num wp-block-paragraph">03</p>
+
+
+<h3 class="wp-block-heading bh-cardx__title">Go anywhere</h3>
+
+
+<p class="bh-cardx__text wp-block-paragraph">Palaces, beaches, monsoon courtyards or a clean studio, with no travel or weather risk.</p>
+
+</div></div>
+
+
+<div class="wp-block-group bh-cardx"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<p class="bh-cardx__num wp-block-paragraph">04</p>
+
+
+<h3 class="wp-block-heading bh-cardx__title">Stay consistent</h3>
+
+
+<p class="bh-cardx__text wp-block-paragraph">The same muse, light and mood across catalogue, ads, social media and packaging.</p>
+
+</div></div>
+
+
+<div class="wp-block-group bh-cardx"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<p class="bh-cardx__num wp-block-paragraph">05</p>
+
+
+<h3 class="wp-block-heading bh-cardx__title">Seasonal, on time</h3>
+
+
+<p class="bh-cardx__text wp-block-paragraph">Wedding season, festive edits and summer collections, ready when your market is.</p>
+
+</div></div>
+
+
+<div class="wp-block-group bh-cardx"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<p class="bh-cardx__num wp-block-paragraph">06</p>
+
+
+<h3 class="wp-block-heading bh-cardx__title">Brief real shoots better</h3>
+
+
+<p class="bh-cardx__text wp-block-paragraph">Shoot Cards and moodboards give photographers and teams an exact visual reference.</p>
+
+</div></div>
+
+</div></div>
+
+
+<p class="bh-cta-link bh-cta-link--ghost bh-home-more wp-block-paragraph"><a href="https://bhuteshalabs.free.nf/services/">See all services</a></p>
+
+</div></div>
+
+
+<div class="wp-block-group bh-sec bh-sec--paper bh-sec--apps"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<p class="bh-kicker wp-block-paragraph">Where your images work</p>
+
+
+<h2 class="wp-block-heading bh-h">One shoot, <em>every channel</em>.</h2>
+
+
+<p class="bh-lead wp-block-paragraph">Every campaign is delivered ready for the places your customers actually see you.</p>
+
+
+<div class="wp-block-group bh-grid bh-grid--4"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<div class="wp-block-group bh-cardx"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading bh-cardx__title">Website &amp; banners</h3>
+
+
+<p class="bh-cardx__text wp-block-paragraph">Homepage heroes, collection banners and landing pages.</p>
+
+</div></div>
+
+
+<div class="wp-block-group bh-cardx"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading bh-cardx__title">E-commerce listings</h3>
+
+
+<p class="bh-cardx__text wp-block-paragraph">Product pages and marketplace images on a model.</p>
+
+</div></div>
+
+
+<div class="wp-block-group bh-cardx"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading bh-cardx__title">Instagram &amp; reels covers</h3>
+
+
+<p class="bh-cardx__text wp-block-paragraph">Feed posts, stories and grid-ready series.</p>
+
+</div></div>
+
+
+<div class="wp-block-group bh-cardx"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading bh-cardx__title">Ads on Meta &amp; Google</h3>
+
+
+<p class="bh-cardx__text wp-block-paragraph">Scroll-stopping creatives for paid campaigns.</p>
+
+</div></div>
+
+
+<div class="wp-block-group bh-cardx"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading bh-cardx__title">Catalogues &amp; lookbooks</h3>
+
+
+<p class="bh-cardx__text wp-block-paragraph">Seasonal lookbooks and wholesale catalogues.</p>
+
+</div></div>
+
+
+<div class="wp-block-group bh-cardx"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading bh-cardx__title">WhatsApp catalogue</h3>
+
+
+<p class="bh-cardx__text wp-block-paragraph">Share-ready images for direct customer sales.</p>
+
+</div></div>
+
+
+<div class="wp-block-group bh-cardx"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading bh-cardx__title">Launch &amp; festive campaigns</h3>
+
+
+<p class="bh-cardx__text wp-block-paragraph">Diwali, wedding season and new collection drops.</p>
+
+</div></div>
+
+
+<div class="wp-block-group bh-cardx"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading bh-cardx__title">Print &amp; store displays</h3>
+
+
+<p class="bh-cardx__text wp-block-paragraph">Posters and in-store visuals, as your license allows.</p>
+
+</div></div>
+
+</div></div>
+
+</div></div>
+
+
+<div class="wp-block-group bh-sec bh-sec--dark"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<p class="bh-kicker wp-block-paragraph">How a project runs</p>
+
+
+<h2 class="wp-block-heading bh-h">From brief to <em>final frame</em>.</h2>
+
+
+<div class="wp-block-group bh-steps bh-steps--line"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<div class="wp-block-group bh-step"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<p class="bh-step__num wp-block-paragraph">01</p>
+
+
+<h3 class="wp-block-heading">The brief</h3>
+
+
+<p class="wp-block-paragraph">You share the product, audience, season and where the images will be used.</p>
+
+</div></div>
+
+
+<div class="wp-block-group bh-step"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<p class="bh-step__num wp-block-paragraph">02</p>
+
+
+<h3 class="wp-block-heading">Concept &amp; Shoot Card</h3>
+
+
+<p class="wp-block-paragraph">I write the story and the Shoot Card: location, light, styling and mood.</p>
+
+</div></div>
+
+
+<div class="wp-block-group bh-step"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<p class="bh-step__num wp-block-paragraph">03</p>
+
+
+<h3 class="wp-block-heading">First frames</h3>
+
+
+<p class="wp-block-paragraph">You see the first selected frames and give feedback.</p>
+
+</div></div>
+
+
+<div class="wp-block-group bh-step"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<p class="bh-step__num wp-block-paragraph">04</p>
+
+
+<h3 class="wp-block-heading">Refine</h3>
+
+
+<p class="wp-block-paragraph">Details are adjusted until the images feel right and the product is faithful.</p>
+
+</div></div>
+
+
+<div class="wp-block-group bh-step"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<p class="bh-step__num wp-block-paragraph">05</p>
+
+
+<h3 class="wp-block-heading">Delivery &amp; license</h3>
+
+
+<p class="wp-block-paragraph">Final frames are delivered with a written license for your usage.</p>
+
+</div></div>
+
+</div></div>
+
+
+<p class="bh-cta-link bh-cta-link--ghost bh-home-more wp-block-paragraph"><a href="https://bhuteshalabs.free.nf/services/">See all services</a></p>
+
+</div></div>
+
+
+<div class="bh-serpent-wrap" aria-hidden="true"><svg class="bh-serpent" viewBox="0 0 1200 40" preserveAspectRatio="none"><path pathLength="1" d="M0,20 C80,2 160,38 240,20 S400,2 480,20 S640,38 720,20 S880,2 960,20 S1120,38 1180,20"></path><ellipse class="bh-serpent__head" cx="1188" cy="19" rx="10" ry="4.5"></ellipse></svg></div>
+<section class="bh-section bh-creator-section">
+	<div class="bh-wrap bh-creator">
+		<div class="bh-creator__media bh-reveal">
+							<figure class="bh-media bh-frame-portrait"><img width="880" height="1100" src="https://bhuteshalabs.free.nf/wp-content/uploads/2026/12/DEVAM-REID-CONCEPT-ARTIST-VISUAL-DESIGNE-MAN-HOLDING-A-SILHOUTTE-880x1100.jpg" class="attachment-bh-portrait size-bh-portrait" alt="Devam Reid" sizes="auto, (max-width: 900px) 90vw, 40vw" loading="lazy" decoding="async" draggable="false"></figure>					</div>
+		<div class="bh-creator__copy bh-reveal">
+			<p class="bh-kicker">Meet the creator</p>
+			<h2 class="bh-creator__name">Devam Reid</h2>
+			<p class="bh-creator__title">Concept Artist &amp; Creative Director</p>
+			<div class="bh-creator__intro"><p>Every image here begins as an idea in my mind: a story, a woman, a garment, a mood, a light. I use AI as my camera, studio and crew, but the concept, the styling and the final choice are mine.</p>
+<p>Imagination has no limits, so neither does the work: fashion and couture, sarees and bridal, menswear and kidswear, jewellery, beauty and pure art. The machine can make a thousand frames. I decide which one deserves to exist.</p>
+</div>
+			<a class="bh-btn" href="https://bhuteshalabs.free.nf/about/">How I create</a>
+		</div>
+	</div>
+</section>
+
+		<section class="bh-section bh-section--paper">
+			<div class="bh-wrap">
+					<header class="bh-sec-head bh-reveal">
+		<span class="bh-sec-head__num">04 —</span>
+		<h2 class="bh-sec-head__title">From the <em>journal</em></h2>
+					<a class="bh-link" href="https://bhuteshalabs.free.nf/journal/">All stories</a>
+			</header>
+					<div class="bh-posts">
+					<article class="bh-post-card bh-reveal post-1 post type-post status-publish format-standard hentry category-uncategorized">
+	<a href="https://bhuteshalabs.free.nf/2026/12/11/hello-world/" tabindex="-1" aria-hidden="true">
+		<figure class="bh-media bh-frame-square bh-vf"><div class="bh-placeholder">Journal</div></figure>	</a>
+	<div>
+		<div class="bh-post-card__meta bh-mono">
+			11 Dec 2026			 · Uncategorized		</div>
+		<h3 class="bh-post-card__title"><a href="https://bhuteshalabs.free.nf/2026/12/11/hello-world/">Hello world!</a></h3>
+		<p class="bh-post-card__excerpt">Welcome to WordPress. This is your first post. Edit or delete it, then start writing!</p>
+		<a class="bh-link" href="https://bhuteshalabs.free.nf/2026/12/11/hello-world/">Read story</a>
+	</div>
+</article>
+				</div>
+			</div>
+		</section>
+		
+<section class="bh-section bh-section--maroon bh-cta">
+	<div class="bh-wrap bh-reveal">
+		<p class="bh-kicker" style="justify-content:center">Commissions open</p>
+		<h2 class="bh-cta__title">Have a campaign <em>in mind?</em></h2>
+		<p class="bh-cta__text">Tell me about your brand, product and the story you want the images to tell.</p>
+		<div class="bh-cta__actions">
+			<a class="bh-btn bh-btn-gold" href="https://bhuteshalabs.free.nf/contact/">Start a project <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></a>
+							<a class="bh-btn bh-allow-copy" href="mailto:bhuteshalabs@gmail.com">bhuteshalabs@gmail.com</a>
+					</div>
+	</div>
+</section>
+
+</main>
+
+<footer class="bh-footer">
+	<div class="bh-wrap">
+		<div class="bh-footer__grid">
+			<div class="bh-footer__brand">
+				<a class="bh-brand" href="https://bhuteshalabs.free.nf/" rel="home" aria-label="Bhutesha Labs"><img class="bh-brand__mark" src="https://bhuteshalabs.free.nf/wp-content/themes/bhutesha-labs/assets/img/logo-mark.webp" width="44" height="44" alt="" loading="eager"><span class="bh-brand__text"><span class="bh-brand__name">BHUTESHA</span><span class="bh-brand__sub">LABS</span></span></a>				<p class="bh-footer__tag">Every frame begins in the mind. Fashion, garments, beauty, jewellery and art, imagined without limits.</p>
+			</div>
+
+			<div>
+				<h4>Explore</h4>
+				<ul><li><a href="https://bhuteshalabs.free.nf/portfolio/">Portfolio</a></li><li><a href="https://bhuteshalabs.free.nf/services/">Services</a></li><li><a href="https://bhuteshalabs.free.nf/how-i-create/">How I Create</a></li><li><a href="https://bhuteshalabs.free.nf/journal/">Journal</a></li><li><a href="https://bhuteshalabs.free.nf/about/">About</a></li><li><a href="https://bhuteshalabs.free.nf/license/">License &amp; usage</a></li></ul>			</div>
+
+			<div>
+				<h4>Collections</h4>
+				<ul>
+					<li><a href="https://bhuteshalabs.free.nf/collection/beauty-makeup/">Beauty &amp; Makeup</a></li><li><a href="https://bhuteshalabs.free.nf/collection/bridal-ethnic/">Bridal &amp; Ethnic</a></li><li><a href="https://bhuteshalabs.free.nf/collection/editorial/">Editorial</a></li><li><a href="https://bhuteshalabs.free.nf/collection/fashion/">Fashion</a></li><li><a href="https://bhuteshalabs.free.nf/collection/sarees/">Sarees</a></li>				</ul>
+			</div>
+
+			<div class="bh-allow-copy">
+				<h4>Contact</h4>
+				<ul>
+											<li><a href="mailto:bhuteshalabs@gmail.com">bhuteshalabs@gmail.com</a></li>
+											<li><a href="tel:7259107251">7259107251</a></li>
+											<li><a href="https://wa.me/917259107251" target="_blank" rel="noopener">Message on WhatsApp</a></li>
+											<li><a href="https://instagram.com/bhuteshalabs" target="_blank" rel="noopener">@bhuteshalabs</a></li>
+										<li><a href="https://bhuteshalabs.free.nf/contact/">Send an enquiry →</a></li>
+											<li class="bh-mono" style="margin-top:14px">India · Working worldwide</li>
+									</ul>
+			</div>
+		</div>
+
+		<div class="bh-footer__bottom">
+			<p class="bh-footer__ai">© 2026 Bhutesha Labs. Creative Direction by Devam Reid All imagery on this website is AI-generated and art-directed by Bhutesha Labs. All rights reserved. No use, reproduction or AI training without a written license.</p>
+			<a class="bh-to-top" href="#top">Back to top ↑</a>
+		</div>
+	</div>
+</footer>
+
+	<div class="bh-cursor" aria-hidden="true"><span class="bh-cursor__label">FOCUS</span></div>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/bhutesha-labs/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="bh-protect-js-before">
+window.BH_PROTECT={"images":true,"keys":true,"watermark":"\u00a9 Bhutesha Labs","message":"\u00a9 All imagery is protected. For licensing, please use the contact form."};
+//# sourceURL=bh-protect-js-before
+</script>
+<script data-wp-strategy="defer" defer="" id="bh-protect-js" src="https://bhuteshalabs.free.nf/wp-content/plugins/bhutesha-core/assets/protect.js?ver=1.3.0"></script>
+<script id="bh-main-js-before">
+window.BH_THEME={"cursor":true,"serpent":true};
+//# sourceURL=bh-main-js-before
+</script>
+<script data-wp-strategy="defer" defer="" id="bh-main-js" src="https://bhuteshalabs.free.nf/wp-content/themes/bhutesha-labs/assets/js/main.js?ver=1.9.0"></script>
+<script data-wp-strategy="defer" defer="" id="gsap-js" src="https://bhuteshalabs.free.nf/wp-content/themes/bhutesha-labs/assets/js/gsap.min.js?ver=3.15.1"></script>
+<script data-wp-strategy="defer" defer="" id="bh-hero-js" src="https://bhuteshalabs.free.nf/wp-content/themes/bhutesha-labs/assets/js/hero.js?ver=1.9.0"></script>
+
+
+
+</body></html>

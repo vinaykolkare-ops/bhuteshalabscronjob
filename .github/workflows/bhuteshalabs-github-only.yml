@@ -1,0 +1,83 @@
+name: Bhutesha Labs GitHub-Only 24h Check
+
+on:
+  schedule:
+    # Runs once every 24 hours at 06:30 UTC (12:00 PM IST)
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-and-log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Probe site like a browser and record changes
+        run: |
+          set -euo pipefail
+          mkdir -p logs state
+
+          TS=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          BODY_FILE="/tmp/bhutesha_body.html"
+          HDR_FILE="/tmp/bhutesha_headers.txt"
+
+          HTTP_CODE=$(curl -sS -L --max-time 25 \
+            -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" \
+            -H "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" \
+            -H "Accept-Language: en-US,en;q=0.9,hi;q=0.8" \
+            -D "$HDR_FILE" \
+            -o "$BODY_FILE" \
+            -w "%{http_code}" \
+            "https://bhuteshalabs.free.nf/" || echo "000")
+
+          BODY_SHA=$(sha256sum "$BODY_FILE" | awk '{print $1}')
+
+          CHALLENGE="false"
+          if grep -qE "aes\.js|__test|slowAES" "$BODY_FILE"; then
+            CHALLENGE="true"
+          fi
+
+          TITLE=$(grep -ioE "<title[^>]*>[^<]+</title>" "$BODY_FILE" | head -n1 | sed -E 's/<[^>]+>//g' | xargs || true)
+
+          PREV_SHA=""
+          if [ -f state/last_sha.txt ]; then
+            PREV_SHA=$(cat state/last_sha.txt)
+          fi
+
+          CHANGED="false"
+          if [ "$BODY_SHA" != "$PREV_SHA" ]; then
+            CHANGED="true"
+            echo "$BODY_SHA" > state/last_sha.txt
+            cp "$BODY_FILE" state/last_snapshot.html
+          fi
+
+          echo "$TS | http=$HTTP_CODE | changed=$CHANGED | challenge=$CHALLENGE | sha=$BODY_SHA | title=\"$TITLE\"" >> logs/activity.log
+
+          {
+            echo "## Run: $TS"
+            echo "- HTTP Status: $HTTP_CODE"
+            echo "- Changed vs Previous: $CHANGED"
+            echo "- Host JS Challenge: $CHALLENGE"
+            echo "- SHA-256: \`$BODY_SHA\`"
+            echo "- Title: ${TITLE:-none}"
+            echo ""
+          } >> logs/summary.md
+
+      - name: Commit logs back to GitHub
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add logs/ state/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(monitor): 24h check for bhuteshalabs.free.nf"
+            git push
+          fi
